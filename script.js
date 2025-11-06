@@ -4,18 +4,18 @@ const lengthDisplay = document.getElementById("length-value");
 const passwordInput = document.getElementById("password");
 const uppercaseCheckbox = document.getElementById("uppercase");
 const lowercaseCheckbox = document.getElementById("lowercase");
-const numbersCheckbox = document.getElementById("number");
-const symbolsCheckbox = document.getElementById("symbols");
+const numbersCheckbox = document.getElementById('numbers');
+const symbolsCheckbox = document.getElementById('symbols');
 const generateButton = document.getElementById("generate-btn");
 const strengthLabel = document.getElementById("strength-label");
-const strengthBar = document.getQuerySelector(".strength-bar");
-const strengthText = document.getQuerySelector(".strength-conatiner p");
+const strengthBar = document.querySelector(".strength-bar");
+const strengthText = document.querySelector(".strength-conatiner p");
 
 
-const uppercaseLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-const lowercaseLetters = "abcdefghijklmnopqrstuvwxyz"
+const uppercaseLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const lowercaseLetters = "abcdefghijklmnopqrstuvwxyz";
 const numberCharacters = "0123456789"
-const symbolCharacters = "!@#$%^&*()-_=+[]{};:' ,.<>?\/"
+const symbolCharacters = "!@#$%^&*()-_=+[]{};:' ,.<>?\/";
 
 
 lengthSlider.addEventListener("input", function () {
@@ -24,35 +24,35 @@ lengthSlider.addEventListener("input", function () {
 })
 
 
-generateButton.addEventListener("clcik", makePassword)
+generateButton.addEventListener("click", makePassword);
 
 function makePassword () {
-    const length = number(lengthSlider.value)
-    const includeUppercase = uppercaseCheckbox.checked
-    const includeLowercase = lowercaseCheckbox.checked
-    const includeNumbers = numbersCheckbox.checked
-    const includeSymbols = symbolsCheckbox.checked
+    const length = Number(lengthSlider.value);
+    const includeUppercase = uppercaseCheckbox.checked;
+    const includeLowercase = lowercaseCheckbox.checked;
+    const includeNumbers = numbersCheckbox.checked;
+    const includeSymbols = symbolsCheckbox.checked;
 
     if (!includeUppercase && !includeLowercase && !includeNumbers && ! includeSymbols) {
-        alert("Please select at least one char type")
+        alert("Please select at least one char type");
 
         return;
     }
 
-    const newPassword = createRandomPassword(length, includeLowercase, includeUppercase, includeNumbers, includeSymbols)
+    const newPassword = createRandomPassword(length, includeLowercase, includeUppercase, includeNumbers, includeSymbols);
 
     passwordInput.value = newPassword;
-    updateStrengthMeter(newPassword)
+    updateStrengthMeter(newPassword);
 }
 
 
 
 function updateStrengthMeter(password) {
     const passwordLength = password.length;
-    const hasUppercase = /[A-Z]/.test(password)
-    const hasLowercase = /[a-z]/.test(password)
-    const hasNumbers = /[0-9]/.test(password)
-    const hasSymbols = /[!@#$%^&*()-_=+[]{};:' ,.<>?\/]/.test(password)
+    const hasUppercase = /[A-Z]/.test(password);
+    const hasLowercase = /[a-z]/.test(password);
+    const hasNumbers = /[0-9]/.test(password);
+    const hasSymbols = /[!@#$%^&*()-_=+[]{};:' ,.<>?\/]/.test(password);
 
     let strengthScore = 0;
 
@@ -64,26 +64,26 @@ function updateStrengthMeter(password) {
     if(hasSymbols) strengthScore = 15;
 
     if (passwordLength < 8) {
-        strengthScore = Math.min(strengthScore, 40)
+        strengthScore = Math.min(strengthScore, 40);
     }
 
     const safeScore = Math.max(5, Math.min(100, strengthScore));
     strengthBar.style.width = safeScore + "%";
 
-    let strengthLabelText = ""
-    let barColor = ""
+    let strengthLabelText = "";
+    let barColor = "";
 
     if (strengthScore < 40) {
-        barColor = "#fc8181"
-        strengthLabelText = "weak"
+        barColor = "#fc8181";
+        strengthLabelText = "weak";
 
     } else  if (strengthScore < 70) {
-        barColor = "#fbd38d"
-        strengthLabelText = "medium"
+        barColor = "#fbd38d";
+        strengthLabelText = "medium";
 
     } else {
-        barColor = "#68d391"
-        strengthLabelText = "strong"
+        barColor = "#68d391";
+        strengthLabelText = "strong";
     }
 
     strengthBar.style.backgroundColor = barColor;
@@ -95,31 +95,32 @@ function updateStrengthMeter(password) {
 
 function createRandomPassword (length, includeLowercase, 
     includeUppercase, includeNumbers, includeSymbols) {
-        let allCharacters = ""
+        let allCharacters = "";
 
-        if(includeUppercase) allCharacters += uppercaseLetters
+        if(includeUppercase) allCharacters += uppercaseLetters;
 
-        if(includeLowercase) allCharacters += lowercaseLetters
+        if(includeLowercase) allCharacters += lowercaseLetters;
 
-        if(includeNumbers) allCharacters += numberCharacters
+        if(includeNumbers) allCharacters += numberCharacters;
 
-        if(includeSymbols) allCharacters += symbolCharacters
+        if(includeSymbols) allCharacters += symbolCharacters;
 
         let password = "";
 
         for (let i = 0; i < length; i++) {
-            const randomIndex = Math.floor(Math.random() * allCharacters.length)
-            password += allCharacters(randomIndex)
+            const randomIndex = Math.floor(Math.random() * allCharacters.length);
+            
+            password += allCharacters[randomIndex];
         }
 
-        return password
+        return password;
 
 }
 
 window.addEventListener("DOMContentLoaded", makePassword);
 
 copyButton.addEventListener("click", () => {
-    if (!passwordInput.value) return
+    if (!passwordInput.value) return;
 
     navigator.clipboard.writeText(passwordInput.value).then(() => showCopySuccess())
     .catch((error) => console.log("Could not copy", error));
@@ -135,7 +136,7 @@ function showCopySuccess () {
         copyButton.classList.remove("fas","fa-check");
         copyButton.classList.add("far","fa-copy");
         copyButton.style.color = "";
-    }, 1500);
+    },1500);
 
 }
 
